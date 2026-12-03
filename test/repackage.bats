@@ -19,7 +19,6 @@
 setup() {
   load 'test_helper/common-setup'
   _common_setup
-  export GITHUB_TOKEN="test-token-123"
 
   # Create a fixture tarball that mimics what npm pack produces
   FIXTURE_DIR=$(mktemp -d)

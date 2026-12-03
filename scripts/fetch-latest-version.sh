@@ -18,14 +18,10 @@
 
 set -euo pipefail
 
-REGISTRY="https://npm.pkg.github.com"
-PACKAGE="@nvidia/openshell-sdk"
+REGISTRY="https://registry.npmjs.org"
+PACKAGE="@ai-openshell/sdk"
 
 NPM_ARGS=("view" "${PACKAGE}" "dist-tags.latest" "--registry=${REGISTRY}")
-
-if [ -n "${GITHUB_TOKEN:-}" ]; then
-  NPM_ARGS+=("--//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}")
-fi
 
 echo "Fetching latest version of ${PACKAGE} from ${REGISTRY}..." >&2
 

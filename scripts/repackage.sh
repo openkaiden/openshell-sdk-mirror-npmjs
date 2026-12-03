@@ -18,9 +18,9 @@
 
 set -euo pipefail
 
-SOURCE_PACKAGE="@nvidia/openshell-sdk"
+SOURCE_PACKAGE="@ai-openshell/sdk"
 TARGET_PACKAGE="@openkaiden/opnshll-sdk"
-SOURCE_REGISTRY="https://npm.pkg.github.com"
+SOURCE_REGISTRY="https://registry.npmjs.org"
 TARGET_REGISTRY="https://registry.npmjs.org"
 MIRROR_REPO="https://github.com/openkaiden/openshell-sdk-mirror-npmjs"
 
@@ -47,10 +47,6 @@ trap cleanup EXIT
 echo "Downloading ${SOURCE_PACKAGE}@${VERSION} from ${SOURCE_REGISTRY}..." >&2
 
 NPM_PACK_ARGS=("pack" "${SOURCE_PACKAGE}@${VERSION}" "--registry=${SOURCE_REGISTRY}" "--pack-destination=${WORK_DIR}")
-
-if [ -n "${GITHUB_TOKEN:-}" ]; then
-  NPM_PACK_ARGS+=("--//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}")
-fi
 
 npm "${NPM_PACK_ARGS[@]}" >&2
 
