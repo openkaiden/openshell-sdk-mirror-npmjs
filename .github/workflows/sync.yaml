@@ -134,9 +134,9 @@ jobs:
       - name: Checkout upstream repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          repository: nvidia/openshell
+          repository: ai-openshell/sdk-typescript
           path: upstream
-          persists-credentials: false
+          persist-credentials: false
 
       - name: Compute version
         id: version
@@ -170,24 +170,19 @@ jobs:
 
       - name: Install SDK dependencies
         if: steps.check.outputs.skip != 'true'
-        run: npm install
-        working-directory: upstream/sdk/typescript
-
-      - name: Generate protobuf code
-        if: steps.check.outputs.skip != 'true'
-        run: npm run gen
-        working-directory: upstream/sdk/typescript
+        run: npm ci
+        working-directory: upstream
 
       - name: Build SDK
         if: steps.check.outputs.skip != 'true'
         run: npm run build
-        working-directory: upstream/sdk/typescript
+        working-directory: upstream
 
       - name: Repackage
         if: steps.check.outputs.skip != 'true'
         id: repackage
         run: |
-          TARBALL=$(./scripts/build-repackage.sh upstream/sdk/typescript "${SYNC_VERSION}")
+          TARBALL=$(./scripts/build-repackage.sh upstream "${SYNC_VERSION}")
           echo "tarball=${TARBALL}" >> "$GITHUB_OUTPUT"
         env:
           SYNC_VERSION: ${{ steps.version.outputs.value }}
@@ -205,7 +200,7 @@ jobs:
             echo "@openkaiden/opnshll-sdk@${SYNC_VERSION} is already on npmjs.org" >> "$GITHUB_STEP_SUMMARY"
           else
             echo "### Published successfully" >> "$GITHUB_STEP_SUMMARY"
-            echo "@openkaiden/opnshll-sdk@${SYNC_VERSION} built from nvidia/openshell HEAD and published to npmjs.org with provenance" >> "$GITHUB_STEP_SUMMARY"
+            echo "@openkaiden/opnshll-sdk@${SYNC_VERSION} built from ai-openshell/sdk-typescript HEAD and published to npmjs.org with provenance" >> "$GITHUB_STEP_SUMMARY"
           fi
         env:
           SYNC_VERSION: ${{ steps.version.outputs.value }}
