@@ -1,12 +1,12 @@
 # openshell-sdk-mirror-npmjs
 
-Mirrors [`@nvidia/openshell-sdk`](https://github.com/NVIDIA/OpenShell/pkgs/npm/openshell-sdk) from GitHub Packages to npmjs.org as [`@openkaiden/opnshll-sdk`](https://www.npmjs.com/package/@openkaiden/opnshll-sdk).
+Mirrors [`@ai-openshell/sdk`](https://www.npmjs.com/package/@ai-openshell/sdk) on npmjs.org as [`@openkaiden/opnshll-sdk`](https://www.npmjs.com/package/@openkaiden/opnshll-sdk).
 
 ## How it works
 
 A nightly GitHub Actions workflow (`sync.yaml`):
 
-1. Fetches the latest version of `@nvidia/openshell-sdk` from `npm.pkg.github.com`
+1. Fetches the latest version of `@ai-openshell/sdk` from npmjs.org
 2. Checks whether that version already exists on npmjs.org as `@openkaiden/opnshll-sdk`
 3. If not, downloads the tarball, rewrites `package.json` (name, scope, publishConfig), and publishes to npmjs with OIDC provenance
 
@@ -17,11 +17,10 @@ The workflow can also be triggered manually via `workflow_dispatch` with an opti
 The scripts can be run outside of GitHub Actions to publish a specific version:
 
 ```bash
-export GITHUB_TOKEN="<token-with-read:packages-scope>"
-./scripts/publish-version.sh 0.0.116
+./scripts/publish-version.sh 0.1.11
 ```
 
-This will download, repackage, and publish `@openkaiden/opnshll-sdk@0.0.116` to npmjs.org. You must be logged in to npm (`npm login`) beforehand.
+This will download, repackage, and publish `@openkaiden/opnshll-sdk@0.1.11` to npmjs.org. You must be logged in to npm (`npm login`) beforehand.
 
 To sync the latest version automatically:
 
@@ -33,7 +32,7 @@ To sync the latest version automatically:
 
 | Script | Purpose |
 |---|---|
-| `scripts/fetch-latest-version.sh` | Print the latest version from GitHub Packages |
+| `scripts/fetch-latest-version.sh` | Print the latest version of `@ai-openshell/sdk` on npmjs |
 | `scripts/check-published.sh <version>` | Exit 0 if the version exists on npmjs, 1 if not |
 | `scripts/repackage.sh <version>` | Download, rewrite, and repack the tarball |
 | `scripts/publish-version.sh [version]` | Full sync orchestrator |

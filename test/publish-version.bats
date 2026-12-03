@@ -19,7 +19,6 @@
 setup() {
   load 'test_helper/common-setup'
   _common_setup
-  export GITHUB_TOKEN="test-token-123"
   unset GITHUB_ACTIONS
 
   # publish-version.sh calls siblings via SCRIPT_DIR, so we create a temp

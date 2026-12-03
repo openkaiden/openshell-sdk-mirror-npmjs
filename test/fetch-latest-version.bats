@@ -19,7 +19,6 @@
 setup() {
   load 'test_helper/common-setup'
   _common_setup
-  export GITHUB_TOKEN="test-token-123"
 }
 
 teardown() {
@@ -41,25 +40,14 @@ teardown() {
   assert_failure
 }
 
-@test "passes GITHUB_TOKEN as auth token" {
+@test "queries @ai-openshell/sdk on npmjs" {
   create_mock npm 'echo "$@" > "${MOCK_BIN}/npm_args.log"; echo "1.0.0"'
 
   run "${SCRIPTS_DIR}/fetch-latest-version.sh"
   assert_success
   run cat "${MOCK_BIN}/npm_args.log"
-  assert_output --partial "--//npm.pkg.github.com/:_authToken=test-token-123"
-}
-
-@test "works without GITHUB_TOKEN" {
-  unset GITHUB_TOKEN
-
-  create_mock npm 'echo "$@" > "${MOCK_BIN}/npm_args.log"; echo "1.0.0"'
-
-  run "${SCRIPTS_DIR}/fetch-latest-version.sh"
-  assert_success
-  assert_line "1.0.0"
-  run cat "${MOCK_BIN}/npm_args.log"
-  refute_output --partial "_authToken"
+  assert_output --partial "@ai-openshell/sdk"
+  assert_output --partial "--registry=https://registry.npmjs.org"
 }
 
 @test "fails when npm returns empty output" {
